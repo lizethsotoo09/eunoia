@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Apoyo a víctimas - Chihuahua, MX</title>
+  <style>
+    :root{--accent:#b71c1c;--muted:#333}
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;margin:0;background:#f7f7f7;color:var(--muted)}
+    header{background:linear-gradient(90deg,#fff 0%,#ffeaea 100%);padding:18px 20px;border-bottom:1px solid #eee}
+    .container{max-width:980px;margin:18px auto;padding:0 18px}
+    h1{margin:0 0 6px;font-size:1.45rem}
+    p.lead{margin:4px 0 12px;color:#555}
+    .grid{display:grid;grid-template-columns:1fr;gap:14px}
+    @media(min-width:880px){.grid{grid-template-columns:2fr 1fr}}
+    .card{background:#fff;border-radius:10px;box-shadow:0 6px 18px rgba(10,10,10,0.04);padding:14px}
+    .small{font-size:.95rem}
+    .contacts li{margin-bottom:6px}
+    .btn{display:inline-block;padding:8px 12px;border-radius:8px;background:var(--accent);color:#fff;text-decoration:none}
+    label{display:block;margin:8px 0 4px;font-weight:600}
+    input[type="radio"], input[type="checkbox"]{margin-right:8px}
+    footer{margin:18px 0 60px;text-align:center;color:#666;font-size:.9rem}
+    /* map area */
+    #map{height:360px;border-radius:8px}
+    /* quiz results */
+    .result{background:#fff;padding:12px;border-radius:8px;margin-top:10px}
+    .legal-list li{margin-bottom:6px}
+    .notice{background:#fff7f7;border-left:4px solid var(--accent);padding:10px;border-radius:6px}
+  </style>
+  <!-- Leaflet CSS (CDN) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-sA+e2n5f7g2m3jG2f6b0sGdKqkQ4g1w7+1C2Qm0h5v0=" crossorigin="" />
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>Apoyo a personas en situación de violencia — Chihuahua, Chihuahua</h1>
+      <p class="lead">Información recopilada para ofrecer contactos de emergencia, recursos legales, apoyo psicológico y lugares seguros dentro del estado. Si tu vida corre peligro, llama 911 inmediatamente.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="grid">
+      <section class="card">
+        <h2>Contacto de emergencia</h2>
+        <p class="small">Si estás en riesgo inmediato: <strong>911</strong> (nacional). Para orientación y acompañamiento, revisa los números locales abajo.</p>
+
+        <h3>Contactos clave (Chihuahua)</h3>
+        <ul class="contacts small">
+          <li><strong>Centro de Justicia para las Mujeres (Chihuahua)</strong> — Tel: <a href="tel:+5216144293300">(614) 429 3300</a> (Ext. 10718 / 10701)</li>
+          <li><strong>Fiscalía de Chihuahua (orientación y atención a víctimas)</strong> — <a href="tel:+5216144293300">(614) 429 3300</a>. Comisión Ejecutiva de Atención a Víctimas (CEAVE): misma Fiscalía.</li>
+          <li><strong>Refugio — Centro de Protección "De Mujer a Mujer" (Cd. Juárez)</strong> — Tel: <a href="tel:+5216562080111">(656) 208 0111</a></li>
+          <li><strong>Instituto Chihuahuense de las Mujeres</strong> — Página institucional: información y directorios locales.</li>
+        </ul>
+
+        <div class="notice">
+          <strong>Importante:</strong> estos contactos fueron recopilados de fuentes oficiales y de organizaciones locales; verifica horarios y disponibilidad al llamar o consultar sus páginas.
+        </div>
+
+        <h3 style="margin-top:12px">Leyes y derechos (resumen)</h3>
+        <ul class="legal-list small">
+          <li>Constitución y leyes federales protegen el derecho a una vida libre de violencia; existen figuras penales como violencia familiar, feminicidio y delitos contra la libertad y la integridad sexual.</li>
+          <li>Estado de Chihuahua cuenta con Centros de Justicia para las Mujeres (CEJUM) y unidades especializadas para atender violencia por razón de género.</li>
+          <li>Al denunciar tienes derecho a medidas de protección, acompañamiento jurídico y atención psicológica.</li>
+        </ul>
+
+      </section>
+
+      <aside class="card">
+        <h3>Apoyo inmediato</h3>
+        <p class="small">Si necesitas hablar con alguien ahora:</p>
+        <ul class="contacts small">
+          <li>911 — Emergencias</li>
+          <li>CEJUM Chihuahua — <a href="tel:+5216144293300">(614) 429 3300</a></li>
+          <li>Refugio Juárez — <a href="tel:+5216562080111">(656) 208 0111</a></li>
+        </ul>
+
+        <h3>Organizaciones locales</h3>
+        <ul class="small">
+          <li>CEDEHM — Centro de Derechos Humanos de las Mujeres (acompañamiento legal y psicosocial)</li>
+          <li>Instituto Chihuahuense de las Mujeres — Programas y enlaces locales</li>
+        </ul>
+
+        <a class="btn" href="#quiz">Realizar quiz</a>
+      </aside>
+    </div>
+
+    <section class="card" id="quiz" style="margin-top:14px">
+      <h2>Quiz — ¿Has sufrido violencia?</h2>
+      <p class="small">Responde con honestidad; las recomendaciones que verás son sugerencias de recursos y contactos según el tipo y gravedad.</p>
+
+      <form id="survey" class="small">
+        <label>¿Alguna vez has experimentado violencia?</label>
+        <label><input type="radio" name="ever" value="no" checked> No</label>
+        <label><input type="radio" name="ever" value="yes"> Sí</label>
+
+        <div id="details" style="display:none;margin-top:8px">
+          <label>¿Qué tipo de violencia? (marca las que apliquen)</label>
+          <label><input type="checkbox" name="type" value="fisica"> Física</label>
+          <label><input type="checkbox" name="type" value="psicologica"> Psicológica / emocional</label>
+          <label><input type="checkbox" name="type" value="sexual"> Sexual</label>
+          <label><input type="checkbox" name="type" value="economica"> Económica</label>
+          <label><input type="checkbox" name="type" value="digital"> Digital / stalking</label>
+
+          <label>¿Qué tan grave fue la situación?</label>
+          <label><input type="radio" name="severity" value="leve" checked> Leve / ocasional</label>
+          <label><input type="radio" name="severity" value="moderada"> Moderada</label>
+          <label><input type="radio" name="severity" value="grave"> Grave / riesgo de daño</label>
+        </div>
+
+        <div style="margin-top:12px">
+          <label>¿En qué municipio te encuentras (opcional)?</label>
+          <select name="city">
+            <option value="chihuahua">Chihuahua</option>
+            <option value="juarez">Ciudad Juárez</option>
+            <option value="other">Otro / Prefiero no decir</option>
+          </select>
+        </div>
+
+        <div style="margin-top:12px">
+          <button type="button" class="btn" id="getAdvice">Obtener recursos</button>
+        </div>
+
+      </form>
+
+      <div id="resultArea" class="result" style="display:none"></div>
+    </section>
+
+    <section class="card" style="margin-top:14px">
+      <h2>Mapa interactivo — lugares seguros</h2>
+      <p class="small">Puntos marcados: centros de justicia, refugios y organizaciones de apoyo. Haz clic en un marcador para ver contacto y abrir indicaciones en Google Maps.</p>
+      <div id="map"></div>
+      <p class="small" style="margin-top:8px">Si deseas que agreguemos más lugares, usa el formulario de contacto (pendiente) o envía la lista por correo.</p>
+    </section>
+
+    <section class="card" style="margin-top:14px">
+      <h2>Recursos legales y de salud mental</h2>
+      <p class="small">Algunas opciones de acompañamiento:</p>
+      <ul class="small">
+        <li>Atención jurídica en CEJUM y Fiscalía especializada — asesoría para presentar denuncia y solicitar medidas de protección.</li>
+        <li>Apoyo psicológico — servicios públicos y organizaciones civiles ofrecen atención psicosocial y terapias de emergencia.</li>
+        <li>Refugios temporales — disponibles para casos de riesgo extremo; la admisión es confidencial y gratuita.</li>
+      </ul>
+    </section>
+
+    <footer>
+      <small>Esta página es informativa y no reemplaza la ayuda profesional ni una denuncia formal. Si estás en peligro inmediato llama 911. Información basada en directorios públicos e instituciones locales.</small>
+    </footer>
+  </main>
+
+  <!-- Leaflet JS (CDN) -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-o9N1j7kGk0GQb4xE6wg2HqVQjQ4y1qKk2ZPQm0h5v0=" crossorigin=""></script>
+  <script>
+    // Quiz logic
+    document.querySelectorAll('input[name="ever"]').forEach(r=>r.addEventListener('change',e=>{
+      document.getElementById('details').style.display = e.target.value === 'yes' ? 'block' : 'none';
+    }));
+
+    const resources = {
+      default: [
+        {title:'Llama 911 si estás en peligro', href:'tel:911'},
+        {title:'Centro de Justicia para las Mujeres (Chihuahua) - (614) 429 3300', href:'tel:+5216144293300'}
+      ],
+      fisica: [
+        {title:'Refugio / albergue (Juárez) - (656) 208 0111', href:'tel:+5216562080111'},
+        {title:'Fiscalía - CEJUM Chihuahua', href:'https://fiscalia.chihuahua.gob.mx/'}
+      ],
+      psicologica: [
+        {title:'Atención psicológica - CEJUM / organizaciones locales', href:'https://institutochihuahuensedelasmujeres.gob.mx/'},
+      ],
+      sexual: [
+        {title:'Fiscalía especializada en delitos sexuales', href:'https://fiscalia.chihuahua.gob.mx/'}
+      ],
+      economica: [
+        {title:'Asesoría jurídica y social - CEDEHM', href:'https://cedehm.org.mx/'}
+      ],
+      digital: [
+        {title:'Apoyo y guía para violencia digital - buscar acompañamiento jurídico', href:'https://institutochihuahuensedelasmujeres.gob.mx/'}
+      ]
+    };
+
+    document.getElementById('getAdvice').addEventListener('click', ()=>{
+      const ever = document.querySelector('input[name="ever"]:checked').value;
+      const city = document.querySelector('select[name="city"]').value;
+      const out = document.getElementById('resultArea');
+      out.style.display = 'block';
+      out.innerHTML = '';
+      if(ever === 'no'){
+        out.innerHTML = '<strong>No has reportado violencia.</strong><p>Si necesitas información preventiva o asesoría, estos recursos pueden servirte:</p>' + renderList(resources.default);
+        return;
+      }
+      // collect types
+      const types = Array.from(document.querySelectorAll('input[name="type"]:checked')).map(i=>i.value);
+      const severity = document.querySelector('input[name="severity"]:checked').value;
+      let list = [];
+      if(types.length===0) types.push('psicologica');
+      types.forEach(t=>{
+        if(resources[t]) list = list.concat(resources[t]);
+      });
+      // severity-based push
+      if(severity === 'grave') list.unshift({title:'Llama 911 o acércate al Centro de Justicia más cercano', href:'tel:911'});
+
+      // city-specific hint
+      let cityNote = '';
+      if(city === 'juarez') cityNote = '<p>Has seleccionado Ciudad Juárez: hay refugios municipales y centros locales que pueden ofrecer albergue y acompañamiento.</p>';
+
+      out.innerHTML = '<strong>Recomendaciones:</strong>' + cityNote + renderList(list);
+    });
+
+    function renderList(arr){
+      if(!arr || arr.length===0) return '<p>No se encontraron recursos automáticos. Por favor consulta la Fiscalía o institutos locales.</p>';
+      return '<ul>' + arr.map(r=>`<li><a href="${r.href}" target="_blank" rel="noopener">${r.title}</a></li>`).join('') + '</ul>';
+    }
+
+    // MAP: basic Leaflet map with a few marked safe places (addresses sourced from public directories)
+    const map = L.map('map').setView([28.6333, -106.0691], 11); // center on Chihuahua city
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
+      maxZoom:19, attribution:'&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    // places (addresses from public sources). Coordinates are approximate; clicking opens Google Maps directions.
+    const places = [
+      {name:'Centro de Justicia para las Mujeres - Chihuahua', lat:28.6341, lng:-106.0875, addr:'Calle 51 y Rosales 1203', href:'https://www.google.com/maps/search/?api=1&query=Calle+51+y+Rosales+1203+Chihuahua'},
+      {name:'Centro de Justicia para las Mujeres - Cd. Juárez', lat:31.6905, lng:-106.4244, addr:'Calzada Sanders 310, Col. Santa Rosa (Juárez)', href:'https://www.google.com/maps/search/?api=1&query=Calzada+Sanders+310+Cd+Juarez'},
+      {name:'Refugio "De Mujer a Mujer" (Juárez)', lat:31.6940, lng:-106.3930, addr:'1307 Francisco Villa (aprox)', href:'https://www.google.com/maps/search/?api=1&query=1307+Francisco+Villa+Cd+Juarez'}
+    ];
+
+    places.forEach(p=>{
+      const m = L.marker([p.lat,p.lng]).addTo(map);
+      m.bindPopup(`<strong>${p.name}</strong><br>${p.addr}<br><a href="${p.href}" target="_blank">Abrir en Google Maps</a>`);
+    });
+
+  </script>
+</body>
+</html>
